@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="main">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>💰 Tracker</h2>
+        <button onclick="location.reload()">Dashboard</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+        <h1>Expense Dashboard</h1>
+
+        <!-- Add Expense -->
+        <div class="card">
+            <h3>Add Expense</h3>
+
+            <input id="desc" placeholder="Description">
+            <input id="amount" type="number" placeholder="Amount">
+
+            <select id="category">
+                <option>Food</option>
+                <option>Travel</option>
+                <option>Shopping</option>
+            </select>
+
+            <button onclick="addExpense()">➕ Add</button>
+        </div>
+
+        <!-- Table -->
+        <div class="card">
+            <h3>Expenses</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Category</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+
+            <h3>Total: ₹<span id="total">0</span></h3>
+        </div>
+
+        <!-- BAR CHART -->
+        <div class="card">
+            <h3>Expense Analysis</h3>
+            <canvas id="chart"></canvas>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script src="auth.js"></script>
+
+</body>
+</html>
